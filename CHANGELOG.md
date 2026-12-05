@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-05
+
+### Changed
+
+- **deps**: bump dependencies, Pi to v1.8.0
+- **deps-ci**: update dependency @alexanderfortin/semantic-release-keep-a-changelog to ^0.6.4 (#73)
+- **deps-dev**: update dependency eslint to ^10.16.0 (#86)
+- **deps-dev**: update pnpm to v12.23.0 (#78)
+
 ## [0.4.3] - 2026-11-28
 
 ### Changed
@@ -50,7 +59,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Token usage and cost aggregation by model+provider
 - CI workflow for automated testing, coverage, and NPM publishing
 
-[unreleased]: https://github.com/shaftoe/pi-token-usage/compare/v0.4.3...HEAD
+[unreleased]: https://github.com/shaftoe/pi-token-usage/compare/v0.4.4...HEAD
+[0.4.4]: https://github.com/shaftoe/pi-token-usage/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/shaftoe/pi-token-usage/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/shaftoe/pi-token-usage/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/shaftoe/pi-token-usage/compare/v0.4.0...v0.4.1
