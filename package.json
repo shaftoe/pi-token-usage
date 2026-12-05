@@ -10,7 +10,7 @@
     "session-analysis"
   ],
   "type": "module",
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.26.0",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -36,8 +36,8 @@
     "LICENSE"
   ],
   "peerDependencies": {
-    "@earendil-works/pi-coding-agent": "^1.7.0",
-    "@earendil-works/pi-tui": "^1.7.0",
+    "@earendil-works/pi-coding-agent": "^1.8.0",
+    "@earendil-works/pi-tui": "^1.8.0",
     "@sinclair/typebox": "^0.34.52"
   },
   "repository": {
@@ -58,7 +58,7 @@
     "release:dry-run": "semantic-release --dry-run"
   },
   "devDependencies": {
-    "@alexanderfortin/semantic-release-keep-a-changelog": "^0.6.4",
+    "@alexanderfortin/semantic-release-keep-a-changelog": "^0.6.5",
     "@eslint/js": "^10.0.1",
     "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/commit-analyzer": "^13.0.1",
@@ -70,9 +70,9 @@
     "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.16.0",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "jiti": "^2.7.0",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "semantic-release": "^26.0.1",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
