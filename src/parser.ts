@@ -1,7 +1,6 @@
 import { createReadStream, statSync } from "node:fs";
 import { stat, readdir } from "node:fs/promises";
 import { join, extname } from "node:path";
-import readline from "node:readline";
 import type { AssistantMessagePayload, JsonlEntry, MessageEntry, SessionEntry } from "./types.js";
 import { StatsAccumulator } from "./aggregators.js";
 
@@ -25,6 +24,25 @@ function isAssistantMessage(msg: MessageEntry["message"]): msg is AssistantMessa
 // JSONL parsing
 // ──────────────────────────────────────────────────────────────────────────────
 
+// split by LF (not U+2028/U+2029, see nodejs/node#60606)
+async function* lfLines(filePath: string): AsyncGenerator<string> {
+  const stream = createReadStream(filePath);
+  stream.setEncoding("utf8");
+  let pending = "";
+  for await (const chunk of stream) {
+    const text = pending + chunk;
+    let start = 0;
+    let index = text.indexOf("\n");
+    while (index !== -1) {
+      yield text.slice(start, index);
+      start = index + 1;
+      index = text.indexOf("\n", start);
+    }
+    pending = text.slice(start);
+  }
+  if (pending) yield pending;
+}
+
 export async function parseJsonlFile(filePath: string, acc: StatsAccumulator, sinceMs: number | null): Promise<void> {
   // Filter by mtime if a time window was requested
   if (sinceMs !== null) {
@@ -36,22 +54,11 @@ export async function parseJsonlFile(filePath: string, acc: StatsAccumulator, si
     }
   }
 
-  let rl: readline.Interface;
-  try {
-    rl = readline.createInterface({
-      input: createReadStream(filePath),
-      crlfDelay: Infinity,
-    });
-  } catch {
-    acc.addError();
-    return;
-  }
-
   let sessionProvider = "unknown";
   let counted = false;
 
   try {
-    for await (const line of rl) {
+    for await (const line of lfLines(filePath)) {
       if (!line.trim()) continue;
 
       let entry: JsonlEntry;
@@ -84,8 +91,6 @@ export async function parseJsonlFile(filePath: string, acc: StatsAccumulator, si
     }
   } catch {
     acc.addError();
-  } finally {
-    rl.close();
   }
 }
 

@@ -1,6 +1,8 @@
 import { describe, test, expect } from "vitest";
 import { parseJsonlFile, collectJsonlFiles, scanAndAggregate } from "../src/parser.js";
 import { StatsAccumulator } from "../src/aggregators.js";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -58,6 +60,39 @@ describe("parseJsonlFile", () => {
     const rows = acc.getRows();
     expect(rows).toHaveLength(1);
     expect(rows[0]!.turns).toBe(1);
+  });
+
+  test("splits records on LF only, not on U+2028/U+2029 inside strings", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "pi-token-usage-"));
+    const file = join(dir, "separators.jsonl");
+    writeFileSync(
+      file,
+      [
+        JSON.stringify({ type: "session", id: "sess-u2028", timestamp: "2025-01-15T10:00:00Z" }),
+        JSON.stringify({
+          type: "message",
+          timestamp: "2025-01-15T10:00:05Z",
+          message: {
+            role: "assistant",
+            model: "claude-sonnet-4-20250514",
+            provider: "anthropic",
+            content: [{ type: "text", text: "before\u2028middle\u2029after" }],
+            usage: { input: 10, output: 5, cacheRead: 0, cacheWrite: 0, totalTokens: 15 },
+          },
+        }),
+      ].join("\n") + "\n",
+    );
+
+    const acc = new StatsAccumulator();
+    await parseJsonlFile(file, acc, null);
+    rmSync(dir, { recursive: true, force: true });
+
+    expect(acc.sessions).toBe(1);
+    expect(acc.errors).toBe(0);
+    const rows = acc.getRows();
+    expect(rows).toHaveLength(1);
+    expect(rows[0]!.turns).toBe(1);
+    expect(rows[0]!.inputTokens).toBe(10);
   });
 
   test("skips non-assistant messages", async () => {
