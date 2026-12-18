@@ -36,7 +36,7 @@
     "LICENSE"
   ],
   "peerDependencies": {
-    "@earendil-works/pi-coding-agent": "^1.8.0",
+    "@earendil-works/pi-coding-agent": "^1.10.0",
     "@earendil-works/pi-tui": "^1.8.0",
     "@sinclair/typebox": "^0.34.52"
   },
